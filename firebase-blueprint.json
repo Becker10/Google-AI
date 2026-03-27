@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "Task": {
+      "title": "Task",
+      "description": "A productivity task for deep work.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"] },
+        "status": { "type": "string", "enum": ["todo", "in-progress", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "uid": { "type": "string", "description": "The user ID of the owner." }
+      },
+      "required": ["title", "priority", "status", "createdAt", "uid"]
+    },
+    "Goal": {
+      "title": "Goal",
+      "description": "A long-term strategic goal.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "deadline": { "type": "string", "format": "date" },
+        "progress": { "type": "number" },
+        "uid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "deadline", "progress", "uid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "User specific tasks."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": "Goal",
+      "description": "User specific goals."
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile data."
+    }
+  }
+}
